@@ -556,6 +556,7 @@
     <div class="count" id="count" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="quick-mini">
       <span class="year-chip" id="yearBadge"></span>
+      <a href="https://changmim47.github.io/admissions-hub-site/pass.html" target="_blank" rel="noopener"><b>🔎 수시 합격자 조회</b></a>
       <a href="https://www.adiga.kr" target="_blank">어디가</a>
       <a href="https://www.academyinfo.go.kr" target="_blank">대학알리미</a>
       <a href="https://www.kcue.or.kr" target="_blank">대교협</a>
@@ -570,7 +571,7 @@
       <div class="item" data-from="2026-09-12" data-to="2026-12-17"><b>10~12월</b> 수시 면접·논술·실기 (일정은 대학별 수시 요약 참고)</div>
       <div class="item" data-from="2026-11-19" data-to="2026-11-19"><b>11.19(목)</b> 수능</div>
       <div class="item" data-from="2026-12-11" data-to="2026-12-11"><b>12.11(금)</b> 수능 성적 통지</div>
-      <div class="item" data-from="2026-12-18" data-to="2026-12-29"><b>12.18(금)까지</b> 수시 합격 발표 · <b>12.21~23</b> 등록 · <b>12.29</b>까지 충원</div>
+      <div class="item" data-from="2026-12-18" data-to="2026-12-29"><b>12.18(금)까지</b> 수시 합격 발표 · <b>12.21~23</b> 등록 · <b>12.29</b>까지 충원 · <a href="https://changmim47.github.io/admissions-hub-site/pass.html" target="_blank" rel="noopener">대학별 합격자 조회 링크 ↗</a></div>
       <div class="item" data-from="2027-01-04" data-to="2027-01-07"><b>1.4~1.7</b> 정시 원서접수 (일부 대학 1.5 시작·1.6 마감)</div>
       <div class="item" data-from="2027-01-08" data-to="2027-02-17"><b>2.5 무렵</b> 정시 합격 발표 · <b>2.10~12</b> 등록 · <b>2.17</b>까지 충원</div>
     </div>
@@ -620,7 +621,7 @@ if (window.matchMedia && window.matchMedia("(max-width: 640px)").matches) docume
     else if (!nextItem) nextItem = el;
   });
   if (nextItem) nextItem.classList.add("next");
-  const label = el => el.textContent.replace(/\s*\(.*?\)\s*$/, "").trim();
+  const label = el => { const c = el.cloneNode(true); c.querySelectorAll("a").forEach(a => a.remove()); return c.textContent.replace(/\s*·\s*$/, "").replace(/\s*\(.*?\)\s*$/, "").trim(); };
   const tl = document.getElementById("tlNow");
   if (nowItem) tl.textContent = " — 지금: " + label(nowItem);
   else if (nextItem) tl.textContent = " — 다음: " + label(nextItem);
